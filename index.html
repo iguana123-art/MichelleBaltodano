@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Michelle 💜</title>
+
+  <style>
+    :root{
+      --bg1:#050510;
+      --bg2:#0a0620;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --purple:#b06bff;
+      --purple2:#7c3aed;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      font-style: italic; /* Cursiva para todo */
+      overflow:hidden;
+      background: radial-gradient(1200px 600px at 70% 30%, rgba(176,107,255,.18), transparent 55%),
+                  radial-gradient(900px 500px at 20% 80%, rgba(124,58,237,.12), transparent 50%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* ====== CIELO (estrellas) ====== */
+    .sky{
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.9) 40%, transparent 45%),
+        radial-gradient(1px 1px at 35% 70%, rgba(255,255,255,.7) 40%, transparent 45%),
+        radial-gradient(2px 2px at 70% 30%, rgba(255,255,255,.8) 40%, transparent 45%),
+        radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.6) 40%, transparent 45%),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,.6) 40%, transparent 45%),
+        radial-gradient(2px 2px at 25% 40%, rgba(255,255,255,.7) 40%, transparent 45%),
+        radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,.55) 40%, transparent 45%),
+        radial-gradient(2px 2px at 90% 20%, rgba(255,255,255,.7) 40%, transparent 45%),
+        radial-gradient(1px 1px at 65% 85%, rgba(255,255,255,.55) 40%, transparent 45%);
+      opacity:.85;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,.12));
+    }
+
+    /* ====== LUNA ====== */
+    .moon{
+      position:fixed;
+      top: 7vh;
+      right: 10vw;
+      width: 190px;
+      height: 190px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(230,230,255,.88) 38%, rgba(190,190,230,.65) 70%, rgba(160,160,210,.25));
+      box-shadow: 0 0 60px rgba(200,200,255,.25), 0 0 140px rgba(176,107,255,.18);
+      opacity: .95;
+      pointer-events:none;
+    }
+    .moon::after{
+      content:"";
+      position:absolute; inset:18px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 40% 45%, rgba(90,90,120,.18), transparent 60%),
+        radial-gradient(circle at 60% 35%, rgba(90,90,120,.14), transparent 55%),
+        radial-gradient(circle at 55% 70%, rgba(90,90,120,.12), transparent 60%);
+      filter: blur(.2px);
+      opacity:.9;
+    }
+
+    /* ====== CORAZONES FLOTANDO ====== */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      bottom:-60px;
+      font-size: 24px;
+      opacity:.7;
+      filter: drop-shadow(0 8px 20px rgba(176,107,255,.25));
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity:0; }
+      10%  { opacity:.75; }
+      100% { transform: translateY(-115vh) translateX(40px) scale(1.15); opacity:0; }
+    }
+
+    /* ====== LAYOUT ====== */
+    .wrap{
+      position:relative;
+      z-index:2;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:min(860px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 26px 26px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background:
+        radial-gradient(600px 240px at 20% 15%, rgba(176,107,255,.18), transparent 60%),
+        radial-gradient(520px 220px at 80% 40%, rgba(124,58,237,.14), transparent 55%);
+      pointer-events:none;
+    }
+
+    /* “Detalles” diferentes por panel */
+    .variant-1 .badge{ background: rgba(176,107,255,.18); }
+    .variant-2 .badge{ background: rgba(124,58,237,.18); }
+    .variant-3 .badge{ background: rgba(255,255,255,.12); }
+
+    .variant-2 .corner{
+      opacity:.85;
+      transform: rotate(-8deg);
+    }
+    .variant-3 .corner{
+      opacity:.9;
+      transform: rotate(10deg);
+    }
+
+    .top{
+      position:relative;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .badge b{
+      color: var(--text);
+      font-weight:700;
+      font-style: italic;
+    }
+    .progress{
+      display:flex; gap:8px; align-items:center;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.06);
+    }
+    .dot.active{
+      background: rgba(176,107,255,.55);
+      border-color: rgba(176,107,255,.75);
+      box-shadow: 0 0 18px rgba(176,107,255,.35);
+    }
+
+    h1{
+      position:relative;
+      margin: 6px 0 6px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.05;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      position:relative;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.8vw, 18px);
+    }
+
+    .content{
+      position:relative;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+    }
+
+    .editable{
+      min-height: 120px;
+      outline:none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-size: clamp(16px, 2.1vw, 20px);
+      line-height: 1.45;
+    }
+    .hint{
+      margin-top:10px;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+    }
+
+    .footer{
+      position:relative;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: var(--text);
+      font-weight:700;
+      font-style: italic;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      transition: transform .08s ease, background .2s ease;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(255,255,255,.14); }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(176,107,255,.55), rgba(124,58,237,.45));
+      border-color: rgba(176,107,255,.45);
+      box-shadow: 0 10px 26px rgba(176,107,255,.16);
+    }
+    .btn.primary:hover{
+      background: linear-gradient(135deg, rgba(176,107,255,.62), rgba(124,58,237,.52));
+    }
+
+    .note{
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      text-align:right;
+      flex:1;
+    }
+
+    /* Decor (emojis de margaritas) */
+    .corner{
+      position:absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 40px;
+      opacity:.8;
+      pointer-events:none;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.4));
+    }
+
+    /* Panels */
+    .panel{ display:none; }
+    .panel.active{ display:block; }
+
+    /* Responsive */
+    @media (max-width:520px){
+      .top{ flex-direction:column; align-items:flex-start; }
+      .note{ text-align:left; }
+      .corner{ font-size: 34px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sky"></div>
+  <div class="moon"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <main class="card" id="card">
+      <!-- PANEL 1 -->
+      <section class="panel active variant-1" data-panel="1">
+        <div class="top">
+          <div class="badge">Para: <b>Michelle Baltodano</b> 🌼</div>
+          <div class="progress" aria-label="Progreso">
+            <span class="dot active" id="dot1"></span>
+            <span class="dot" id="dot2"></span>
+            <span class="dot" id="dot3"></span>
+          </div>
+        </div>
+
+        <h1>Con mucho amor 💜</h1>
+        <p class="subtitle">De <b>Ezequiel Montiel</b> — una noche llena de estrellas, luna y corazones.</p>
+
+        <div class="content">
+          <div style="font-size: clamp(18px, 2.4vw, 22px); line-height:1.5;">
+            🌙✨💜💜💜<br>
+            <b>Michelle</b>, este pedacito de cielo es para ti.<br>
+            Que cada estrella te recuerde lo especial que eres…<br>
+            y que cada nubes en el cielo💜 sea un “pienso en ti”.
+            <br><br>
+            🌼🌼🌼
+          </div>
+          <div class="corner">🌼💜</div>
+        </div>
+
+        <div class="footer">
+          <button class="btn" id="prev1" disabled>⬅ Atrás</button>
+
+          <button class="btn primary" id="next1">Siguiente ➜</button>
+        </div>
+      </section>
+
+      <!-- PANEL 2 (editable) -->
+      <section class="panel variant-2" data-panel="2">
+        <div class="top">
+          <div class="badge">Mensaje de <b>Agradecimiento</b> 💜</div>
+          <div class="progress">
+            <span class="dot active" id="dot1b"></span>
+            <span class="dot active" id="dot2b"></span>
+            <span class="dot" id="dot3b"></span>
+          </div>
+        </div>
+
+        <h1>Gracias por existir y haber compartido un poco conmigo🌼</h1>
+     
+        <div class="content">
+          <div class="editable" id="msgThanks" contenteditable="true" spellcheck="false">
+Michelle, gracias por cada momento, por tu forma de ser, por tu luz… 💜
+Gracias por inspirarme, por enseñarme, y por llegar a mi vida de una forma tan bonita.
+Eres lo mejor que me ha pasado en toda mi vida, te mereces algo mejor y creo que eso no soy yo, te amo.
+          </div>
+
+          <div class="corner">🌼✨</div>
+        </div>
+
+        <div class="footer">
+          <button class="btn" id="prev2">⬅ Atrás</button>
+
+          <button class="btn primary" id="next2">Siguiente ➜</button>
+        </div>
+      </section>
+
+      <!-- PANEL 3 (editable) -->
+      <section class="panel variant-3" data-panel="3">
+        <div class="top">
+          <div class="badge">Panel final: <b>Despedida</b> 💜</div>
+          <div class="progress">
+            <span class="dot active" id="dot1c"></span>
+            <span class="dot active" id="dot2c"></span>
+            <span class="dot active" id="dot3c"></span>
+          </div>
+        </div>
+
+        <h1>Hasta pronto 🌙</h1>
+
+
+        <div class="content">
+          <div class="editable" id="msgBye" contenteditable="true" spellcheck="false">
+            Esto sera lo ultimo de mi parte realmente fui muy feliz, estuve muy bien contigo
+            Cambiaste mi vida por completo, falle pero creo que no era el final que deseaba, te amo.
+Con cariño, Michelle… espero que esta noche estrellada te saque una sonrisa.
+Siempre: Ezequiel 💜
+          </div>
+          <div class="hint">Eres la paz que me diste a mi vida 🌼</div>
+          <div class="corner">💜🌙</div>
+        </div>
+
+        <div class="footer">
+          <button class="btn" id="prev3">⬅ Atrás</button>
+
+          <button class="btn primary" id="restart">Volver al inicio ⟲</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== Corazones flotando =====
+    const heartsWrap = document.getElementById('hearts');
+
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '💜';
+
+      // posiciones y tamaños random
+      const left = Math.random() * 100; // vw
+      const size = 16 + Math.random() * 22; // px
+      const duration = 6 + Math.random() * 8; // s
+      const delay = Math.random() * 2; // s
+
+      h.style.left = left + 'vw';
+      h.style.fontSize = size + 'px';
+      h.style.animationDuration = duration + 's';
+      h.style.animationDelay = delay + 's';
+      h.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+
+      heartsWrap.appendChild(h);
+
+      // limpiar después
+      setTimeout(() => h.remove(), (duration + delay) * 1000 + 200);
+    }
+
+    // crear varios al inicio y luego constante
+    for(let i=0;i<24;i++) spawnHeart();
+    setInterval(spawnHeart, 450);
+
+    // ===== Navegación de paneles =====
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    let current = 0;
+
+    const next1 = document.getElementById('next1');
+    const next2 = document.getElementById('next2');
+    const prev2 = document.getElementById('prev2');
+    const prev3 = document.getElementById('prev3');
+    const restart = document.getElementById('restart');
+
+    function showPanel(index){
+      panels.forEach((p,i) => p.classList.toggle('active', i === index));
+      current = index;
+    }
+
+    next1.addEventListener('click', () => showPanel(1));
+    next2.addEventListener('click', () => showPanel(2));
+    prev2.addEventListener('click', () => showPanel(0));
+    prev3.addEventListener('click', () => showPanel(1));
+    restart.addEventListener('click', () => showPanel(0));
+
+    // Accesos teclado: ← → Esc
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight'){
+        if(current < panels.length-1) showPanel(current+1);
+      }
+      if(e.key === 'ArrowLeft'){
+        if(current > 0) showPanel(current-1);
+      }
+      if(e.key === 'Escape'){
+        showPanel(0);
+      }
+    });
+  </script>
+</body>
+</html>
